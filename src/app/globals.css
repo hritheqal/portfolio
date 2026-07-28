@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* Navy palette (used for dark sections: hero, navbar, footer) */
   --color-navy-50: #f0f4f8;
   --color-navy-100: #d9e2ec;
   --color-navy-200: #bcccdc;
@@ -11,10 +12,22 @@
   --color-navy-700: #334e68;
   --color-navy-800: #243b53;
   --color-navy-900: #102a43;
+
+  /* Editorial palette */
+  --color-cream: #faf8f5;
+  --color-slate-light: #f8f9fa;
+  --color-ink: #1a1a2e;
+  --color-ink-light: #4a4a5a;
+  --color-accent: #2563eb;
+
+  /* Semantic colors */
   --color-background: #ffffff;
-  --color-foreground: #102a43;
+  --color-foreground: #1a1a2e;
+
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair);
 }
 
 html {
@@ -26,6 +39,17 @@ body {
   color: var(--color-foreground);
 }
 
+/* Placeholder image styling */
+.img-placeholder {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+/* Animations */
 @keyframes fade-in-up {
   from {
     opacity: 0;
@@ -39,4 +63,39 @@ body {
 
 .animate-fade-in-up {
   animation: fade-in-up 0.6s ease-out forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out forwards;
+}
+
+/* Scroll indicator bounce */
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+/* Hero overlay */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 42, 67, 0.7) 0%,
+    rgba(16, 42, 67, 0.85) 100%
+  );
+}
+
+/* Section decorative line */
+.section-line {
+  width: 3rem;
+  height: 1px;
+  background-color: var(--color-navy-600);
 }
